@@ -51,7 +51,7 @@ func (z Zoho) SaveTokens(t AccessTokenResponse) error {
 			return fmt.Errorf("Failed to encode tokens to S3 file '%s': %s", z.tokensFile, err)
 		}
 
-		path := "/zoho/" + z.tokensFile
+		path := "zoho/" + z.tokensFile
 		_, err = client.PutObject(context.Background(), &s3.PutObjectInput{
 			Bucket: aws.String(z.s3Storage.Bucket),
 			Key:    aws.String(path),
@@ -96,7 +96,7 @@ func (z Zoho) LoadAccessAndRefreshToken() (AccessTokenResponse, error) {
 		if err != nil {
 			return AccessTokenResponse{}, err
 		}
-		path := "/zoho/" + z.tokensFile
+		path := "zoho/" + z.tokensFile
 		o, err := client.GetObject(context.Background(), &s3.GetObjectInput{
 			Bucket: aws.String(z.s3Storage.Bucket),
 			Key:    aws.String(path),
