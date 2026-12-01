@@ -111,6 +111,9 @@ func (z Zoho) LoadAccessAndRefreshToken() (AccessTokenResponse, error) {
 		if err != nil {
 			return AccessTokenResponse{}, fmt.Errorf("Failed to decode tokens from S3 file '%s': %s", z.tokensFile, err)
 		}
+		if v.CheckExpiry() {
+			return v.Token, ErrTokenExpired
+		}
 		return v.Token, nil
 	}
 
